@@ -2,13 +2,14 @@
 
 # I Will Survive — Financial Dashboard
 
-A personal finance app built with Expo / React Native. Tracks income and expense streams, shows net monthly cashflow, and will eventually support budgeting, forecasting, and alerts.
+A net worth projector built with Expo / React Native. It projects assets, debts and net position over 1 to 30 years, with income and expenses kept deliberately simple. It is not a budgeting app. Native first, with web kept working. See `docs/ui-design.md` for the agreed interface.
 
 ## Tech Stack
 
-- **Expo** ~54.0.0 (managed workflow) — check versioned docs before any Expo API usage
-- **React Native** 0.81.5 + **React** 19.1.0
-- **TypeScript** ~5.9.2 (strict mode)
+- **Expo** ~56.0 (managed workflow) — check versioned docs before any Expo API usage
+- **React Native** 0.85 + **React** 19.2
+- **TypeScript** ~6.0 (strict mode)
+- **Vitest** for the calculation tests
 - No state management library yet — local `useState` only
 - No navigation library yet — single-screen app
 
@@ -16,26 +17,32 @@ A personal finance app built with Expo / React Native. Tracks income and expense
 
 | Path | Purpose |
 |------|---------|
-| `App.tsx` | Entire app — types, data, helpers, components, styles |
-| `index.ts` | Expo entry point |
-| `app.json` | Expo config (slug, icons, orientations) |
-| `assets/` | Icons and images |
+| `App.tsx` | Screen composition and screen state |
+| `src/model.ts` | Domain types |
+| `src/projection.ts` | Month-by-month projection (pure, tested) |
+| `src/format.ts` | Currency and date formatting |
+| `src/sampleData.ts` | Made-up household used until saving exists |
+| `src/theme.ts` | Colour palette |
+| `src/components/` | UI components |
+| `docs/ui-design.md` | Agreed interface design |
 
 ## Architecture Conventions
 
-- **Single-file for now**: all types, data, components, and styles live in `App.tsx`. Split into separate files only when a concern genuinely needs to be reused elsewhere.
-- **Types first**: structural types and interfaces are declared at the top of the file before any data or components.
-- **Color palette**: all colors are defined in the `C` constant at the top of the component section — never use raw hex strings in styles.
+- **Calculations stay pure**: `src/model.ts` and `src/projection.ts` import nothing from React or Expo, and changes to them come with tests.
+- **Color palette**: all colors are defined in the `C` constant in `src/theme.ts` — never use raw hex strings in styles.
 - **Currency formatting**: always use `formatCurrency()` for display; amounts are stored as raw numbers (NZD).
 - **Monthly normalization**: `toMonthlyAmount()` is the single source of truth for converting any frequency to a monthly figure.
+- **Libraries** must work on iOS, Android and web.
 
 ## Domain Model
 
-A `FinancialStream` is either an **income** or **expense** entry. It can be:
-- **Recurring** — has a `frequency` (`weekly` | `fortnightly` | `monthly`) and a `startDate`
-- **One-off** — has a `oneOffDate`, contributes `$0` to monthly totals
+A `Plan` holds `Asset`s (value, yearly growth rate), `Debt`s (balance, interest rate, monthly repayment), `CashflowEntry`s (income or expense with a frequency) and dated `PlanEvent`s (one-off amounts, asset sales).
 
-`CATEGORY_METADATA` maps every `FinancialCategory` to a label, description, and subcategory list.
+Projection assumptions:
+- Income, expenses and one-off amounts are entered in today's dollars and rise with inflation. Repayments stay fixed.
+- Income is after tax.
+- The surplus goes to one destination; anything it can't take goes to the cash asset.
+- When cash can't cover a shortfall, the gap accumulates (without interest) and is flagged.
 
 ## Running the App
 
@@ -44,6 +51,8 @@ npm start          # Expo dev server (scan QR with Expo Go)
 npm run ios        # iOS simulator
 npm run android    # Android emulator
 npm run web        # Browser
+npm test           # Projection tests
+npm run typecheck
 ```
 
 ## GitHub

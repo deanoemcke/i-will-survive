@@ -1,58 +1,35 @@
 # I Will Survive
 
-A personal finance dashboard built with Expo and React Native. Track your income and expense streams, see your net monthly cashflow at a glance, and understand where your money comes from and where it goes.
+A net worth projector built with Expo and React Native. See where you stand today, and where your assets, debts and net position are heading over the next 1 to 30 years.
 
-## Features
+Native first (iOS and Android), with web kept working. All amounts are NZD.
 
-- **Net cashflow summary** — see your monthly income vs expenses in one card
-- **Income & expense streams** — categorised entries with frequency (weekly, fortnightly, monthly) or one-off dates
-- **Category metadata** — descriptions and subcategories for each financial category
-- **Dark UI** — clean, high-contrast design for everyday use
+## Status
 
-## Tech Stack
-
-- [Expo](https://expo.dev) (managed workflow)
-- React Native + React 19
-- TypeScript
+In early development. See the roadmap below for what exists so far. The interface design is in [docs/ui-design.md](docs/ui-design.md).
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+
-- [Expo Go](https://expo.dev/client) on your phone, or an iOS/Android simulator
-
-### Install
+Requires Node.js 22+ and [Expo Go](https://expo.dev/client) or an iOS/Android simulator.
 
 ```bash
 npm install
-```
-
-### Run
-
-```bash
 npm start          # Expo dev server — scan QR with Expo Go
 npm run ios        # iOS simulator
 npm run android    # Android emulator
 npm run web        # Browser
-```
-
-## Project Structure
-
-```
-App.tsx       # All types, data, components, and styles
-index.ts      # Expo entry point
-app.json      # Expo config
-assets/       # Icons and images
+npm test           # Projection tests
+npm run typecheck
 ```
 
 ## Roadmap
 
-- [ ] Add / edit / delete streams
-- [ ] Persistent storage
-- [ ] Budgeting targets per category
-- [ ] Cashflow forecasting timeline
-- [ ] Push notifications for upcoming one-off payments
+- [x] Projection calculations
+- [ ] Main chart and lists, with sample data
+- [ ] Saving and editing
+- [ ] Scenarios and sliders
+- [ ] Guided setup
+- [ ] Export and import
 
 ## License
 
