@@ -2,7 +2,7 @@
 
 ## Main screen
 - Today's net position in small type, above a large chart.
-- The chart stacks grouped asset areas above zero and debt areas below, with a net line. Tapping a group splits it into its items.
+- The chart stacks grouped asset areas above zero and debt areas below, with a net line. Tapping a group in the legend under the chart splits it into its items (tapping the chart itself picks a date).
 - Ranges of 1, 5, 10 (default) and 30 years. A "today's dollars" switch, on by default.
 - Dragging along the chart picks a date. The whole screen then shows that date, clearly labelled as projected, until "Today" is tapped.
 - Markers on the time axis for debt payoffs and planned events. Running out of cash gets a red band and a header warning.

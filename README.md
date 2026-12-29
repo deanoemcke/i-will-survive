@@ -25,7 +25,7 @@ npm run typecheck
 ## Roadmap
 
 - [x] Projection calculations
-- [ ] Main chart and lists, with sample data
+- [x] Main chart and lists, with sample data
 - [ ] Saving and editing
 - [ ] Scenarios and sliders
 - [ ] Guided setup

@@ -20,6 +20,7 @@ A net worth projector built with Expo / React Native. It projects assets, debts 
 | `App.tsx` | Screen composition and screen state |
 | `src/model.ts` | Domain types |
 | `src/projection.ts` | Month-by-month projection (pure, tested) |
+| `src/chartData.ts` | Chart layers, markers and date snapping (pure, tested) |
 | `src/format.ts` | Currency and date formatting |
 | `src/sampleData.ts` | Made-up household used until saving exists |
 | `src/theme.ts` | Colour palette |
